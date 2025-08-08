@@ -40,7 +40,7 @@ public class HomeService {
 		
 		Optional<UserData>us;
 		Authentication authentication=authenticationManager.authenticate(
-				new UsernamePasswordAuthenticationToken(data.getEmail(), data.getPassword())
+				new UsernamePasswordAuthenticationToken(identifier, data.getPassword())
 				);
 		if(authentication.isAuthenticated()) {
 			if(identifier.contains("@")) {

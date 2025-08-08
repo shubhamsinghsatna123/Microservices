@@ -33,6 +33,8 @@ public class JwtFilter extends OncePerRequestFilter {
 		String authHeader = request.getHeader("Authorization");
 	    System.out.println("---- JWT Filter ----");
 	    System.out.println("Auth Header: " + authHeader);
+//	    System.out.println("Auth Header: " + authHeader);
+	    
 
 	    String token = null, username = null;
 	    if (authHeader != null && authHeader.startsWith("Bearer ")) {

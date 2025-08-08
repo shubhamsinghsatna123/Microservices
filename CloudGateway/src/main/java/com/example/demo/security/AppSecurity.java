@@ -19,35 +19,35 @@ import com.example.demo.jwt.JwtFilter;
 
 @Configuration
 public class AppSecurity {
-	@Autowired
-	private JwtFilter jwtFilter;
-	@Autowired
-	private UserService service;
-	
-	@Bean
-	SecurityFilterChain chain(HttpSecurity http) throws Exception {
-		return
-				http.csrf(c->c.disable())
-//				.formLogin(Customizer.withDefaults())
-				.httpBasic(Customizer.withDefaults())
-				.sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.authorizeHttpRequests(r->r.requestMatchers("/actuator/**","/gateway/register","/gateway/login").permitAll()
-						.anyRequest().authenticated())
-				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
-				.build();
-	}
-	
-	@Bean
-	AuthenticationProvider authenticationProvider() {
-		DaoAuthenticationProvider authenticationProvider=new DaoAuthenticationProvider(service);
-		authenticationProvider.setPasswordEncoder(new BCryptPasswordEncoder());
-		return authenticationProvider;
-	}
-	
-	
-	@Bean
-	AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
-		return authenticationConfiguration.getAuthenticationManager();
-	}
 
+    @Autowired
+    private JwtFilter jwtFilter;
+
+    @Autowired
+    private UserService service;
+
+    @Bean
+     SecurityFilterChain chain(HttpSecurity http) throws Exception {
+        return http
+                .csrf(csrf -> csrf.disable())
+                .httpBasic(Customizer.withDefaults())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/actuator/**", "/gateway/register", "/gateway/login").permitAll()
+                        .anyRequest().authenticated())
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                .build();
+    }
+
+    @Bean
+     AuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(service);
+        provider.setPasswordEncoder(new BCryptPasswordEncoder());
+        return provider;
+    }
+
+    @Bean
+     AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
+    }
 }
